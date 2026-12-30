@@ -1,0 +1,111 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | ARTORA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <a class="logo" href="index.html">ARTORA<span>.</span></a>
+
+        <button class="menu-button" id="menuButton">☰</button>
+
+        <nav id="mainNav">
+            <a href="index.html">Home</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="artwork.html">Artwork</a>
+            <a class="active" href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="page-banner">
+            <p class="eyebrow">LET'S CONNECT</p>
+
+            <h1>Have a question?<br>
+                <em>We'd love to hear.</em>
+            </h1>
+
+            <p>
+                Send us a message about artworks,
+                collaborations, or anything creative.
+            </p>
+        </section>
+
+        <section class="contact-section section-padding">
+
+            <div class="contact-info">
+                <p class="eyebrow">CONTACT ARTORA</p>
+
+                <h2>Every great idea<br>
+                    starts with a <em>conversation.</em>
+                </h2>
+
+                <p>
+                    Fill out the form and share your thoughts with us.
+                </p>
+
+                <p class="contact-detail">
+                    Email<br>
+                    <strong>hello@artora-gallery.com</strong>
+                </p>
+
+                <p class="contact-detail">
+                    Location<br>
+                    <strong>Digital Art Gallery</strong>
+                </p>
+            </div>
+
+            <form id="contactForm">
+
+                <label for="name">Your Name</label>
+
+                <input type="text" id="name" name="name"
+                placeholder="Enter your name" required>
+
+                <label for="email">Email Address</label>
+
+                <input type="email" id="email" name="email"
+                placeholder="name@example.com" required>
+
+                <label for="subject">Subject</label>
+
+                <input type="text" id="subject" name="subject"
+                placeholder="What is your message about?" required>
+
+                <label for="message">Your Message</label>
+
+                <textarea id="message" name="message" rows="5"
+                placeholder="Write your message here..."
+                required></textarea>
+
+                <button class="button" type="submit">
+                    Send Message ↗
+                </button>
+
+                <p id="formMessage" class="form-message"></p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <a class="logo" href="index.html">ARTORA<span>.</span></a>
+        <p>Where creativity finds a home.</p>
+        <small>© 2026 ARTORA Digital Art Gallery</small>
+    </footer>
+
+    <script src="script.js"></script>
+
+
+
+</body>
+</html>
+       

@@ -1,0 +1,525 @@
+
+/* ARTORA Digital Art Gallery */
+
+:root {
+    --cream: #f7f4ee;
+    --white: #ffffff;
+    --dark: #25231f;
+    --muted: #77736b;
+    --orange: #bd704e;
+    --line: #e5dfd5;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Header */
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 7%;
+    background: var(--cream);
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--orange);
+}
+
+nav {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+}
+
+nav a {
+    font-size: 14px;
+    color: var(--muted);
+    transition: color .3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--orange);
+}
+
+.menu-button {
+    display: none;
+    border: 0;
+    background: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* Home Hero */
+
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5%;
+    align-items: center;
+    padding: 65px 7% 90px;
+}
+
+.hero-text h1 {
+    font-size: clamp(40px, 5vw, 70px);
+    line-height: 1.12;
+    margin: 18px 0 24px;
+    font-weight: 500;
+}
+
+h1 em,
+h2 em {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    color: var(--orange);
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--orange);
+    font-weight: bold;
+}
+
+.intro {
+    color: var(--muted);
+    max-width: 430px;
+    margin-bottom: 30px;
+}
+
+.button {
+    display: inline-block;
+    border: 0;
+    background: var(--dark);
+    color: white;
+    padding: 14px 23px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background .3s, transform .3s;
+}
+
+.button:hover {
+    background: var(--orange);
+    transform: translateY(-3px);
+}
+
+.hero-image {
+    position: relative;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 470px;
+    object-fit: cover;
+}
+
+.image-note {
+    position: absolute;
+    bottom: 18px;
+    left: 18px;
+    background: var(--cream);
+    padding: 10px 15px;
+    font-size: 12px;
+}
+
+/* Intro Section */
+
+.intro-section {
+    text-align: center;
+    padding: 80px 20px;
+    background: var(--white);
+}
+
+h2 {
+    font-size: clamp(30px, 4vw, 48px);
+    line-height: 1.2;
+    font-weight: 500;
+    margin: 14px 0 20px;
+}
+
+.intro-section > p:not(.eyebrow) {
+    color: var(--muted);
+    max-width: 600px;
+    margin: 0 auto 20px;
+}
+
+/* Artwork Grid */
+
+.section-padding {
+    padding: 75px 7%;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    font-size: 36px;
+    margin-bottom: 0;
+}
+
+.art-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.art-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    cursor: pointer;
+    transition: transform .4s, opacity .4s;
+}
+
+.art-card img:hover {
+    transform: scale(1.02);
+    opacity: .88;
+}
+
+.art-card h3 {
+    font-size: 17px;
+    margin-top: 15px;
+    font-weight: 500;
+}
+
+.art-card p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* Gallery Page */
+
+.page-banner {
+    padding: 75px 7% 45px;
+    text-align: center;
+}
+
+.page-banner h1 {
+    font-size: clamp(38px, 5vw, 62px);
+    line-height: 1.2;
+    margin: 15px 0;
+    font-weight: 500;
+}
+
+.page-banner > p:last-child {
+    color: var(--muted);
+}
+
+.filter-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+}
+
+.filter {
+    border: 1px solid var(--line);
+    padding: 10px 18px;
+    background: transparent;
+    cursor: pointer;
+    color: var(--muted);
+    transition: .3s;
+}
+
+.filter:hover,
+.filter.active {
+    background: var(--dark);
+    color: white;
+}
+
+.gallery-grid .art-card {
+    margin-bottom: 15px;
+}
+
+/* Lightbox */
+
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 10;
+    inset: 0;
+    background: rgba(20, 20, 20, .92);
+    justify-content: center;
+    align-items: center;
+    padding: 5%;
+}
+
+.lightbox.show {
+    display: flex;
+}
+
+.lightbox img {
+    max-height: 85vh;
+    max-width: 90%;
+}
+
+.lightbox button {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: white;
+    background: none;
+    border: 0;
+    font-size: 42px;
+    cursor: pointer;
+}
+
+/* Artwork Detail */
+
+.artwork-detail {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 7%;
+    align-items: center;
+}
+
+.detail-image img {
+    width: 100%;
+    max-height: 600px;
+    object-fit: cover;
+}
+
+.detail-info h2 {
+    font-size: 55px;
+}
+
+.detail-info > p:not(.eyebrow):not(.artist) {
+    color: var(--muted);
+    margin: 25px 0;
+}
+
+.artist {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.art-data {
+    border-top: 1px solid var(--line);
+    margin: 25px 0;
+}
+
+.art-data p {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+    padding: 12px 0;
+    font-size: 13px;
+}
+
+.art-data span {
+    color: var(--muted);
+}
+
+.back-link {
+    display: block;
+}
+
+/* Contact Page */
+
+.contact-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8%;
+    background: var(--white);
+}
+
+.contact-info > p:not(.eyebrow) {
+    color: var(--muted);
+    margin: 20px 0;
+}
+
+.contact-detail {
+    font-size: 13px;
+}
+
+.contact-detail strong {
+    color: var(--dark);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+form label {
+    font-size: 13px;
+    margin: 14px 0 7px;
+}
+
+form input,
+form textarea {
+    border: 1px solid var(--line);
+    padding: 13px;
+    background: var(--cream);
+    font-family: inherit;
+    font-size: 13px;
+    width: 100%;
+}
+
+form input:focus,
+form textarea:focus {
+    outline: 1px solid var(--orange);
+}
+
+form textarea {
+    resize: vertical;
+}
+
+form .button {
+    margin-top: 20px;
+    align-self: flex-start;
+}
+
+.form-message {
+    color: var(--orange);
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+/* Footer */
+
+.text-link {
+    color: var(--orange);
+    font-size: 13px;
+    display: inline-block;
+    margin-top: 10px;
+}
+
+.text-link:hover {
+    text-decoration: underline;
+}
+
+footer {
+    padding: 35px 7%;
+    text-align: center;
+    border-top: 1px solid var(--line);
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 8px 0;
+}
+
+footer small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+    .site-header {
+        padding: 18px 6%;
+        flex-wrap: wrap;
+    }
+
+    .menu-button {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+        padding: 20px 0 5px;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 45px 6%;
+        gap: 35px;
+    }
+
+    .hero-image img {
+        height: 350px;
+    }
+
+    .art-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+
+    .art-card img {
+        height: 230px;
+    }
+
+    .section-padding {
+        padding: 55px 6%;
+    }
+
+    .artwork-detail,
+    .contact-section {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .detail-info h2 {
+        font-size: 42px;
+    }
+
+    .section-heading h2 {
+        font-size: 29px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .art-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .art-card img {
+        height: 300px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .page-banner {
+        padding: 55px 6% 25px;
+    }
+}
